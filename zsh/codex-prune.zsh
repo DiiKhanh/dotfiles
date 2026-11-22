@@ -41,9 +41,11 @@ codex-prune() {
   fi
 
   local uuid_re='[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
+  # zstat instead of stat(1): BSD and GNU stat take incompatible flags.
+  zmodload -F zsh/stat b:zstat
   local f
   for f in $files; do
-    print -r -- "$(stat -f '%Sm' -t '%Y-%m-%d' $f)  $(du -h $f | cut -f1)	${f:t}"
+    print -r -- "$(zstat -F '%Y-%m-%d' +mtime -- $f)  $(du -h $f | cut -f1)	${f:t}"
   done
   local total=$(du -ch $files | tail -1 | cut -f1)
   print "\n$#files sessions idle for more than $days days, $total total."
