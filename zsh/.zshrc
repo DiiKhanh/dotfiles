@@ -187,6 +187,9 @@ if command_exists fzf; then
   source $HOME/dotfiles/zsh/fzf.zsh
 fi
 
+# codex-prune: delete Codex sessions idle for more than N days (dry run unless --yes)
+command_exists codex && source $HOME/dotfiles/zsh/codex-prune.zsh
+
 # Preview and open files in the current dir
 command_exists fzf && command_exists bat && alias preview="fzf --preview 'bat --style=numbers --color=always {}'"
 

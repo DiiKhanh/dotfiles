@@ -9,13 +9,13 @@ Claude Code and Ghostty are not set up here; `claude/`, `ghostty/`,
 
 | Tool | Repo path | Symlinked to |
 |------|-----------|--------------|
-| Zsh | `zsh/.zshrc`, `zsh/.zprofile`, `zsh/.zshrc.pre-oh-my-zsh`, `zsh/fzf.zsh` | `~/.zshrc`, `~/.zprofile`, … (`fzf.zsh` is sourced directly from the repo) |
+| Zsh | `zsh/.zshenv`, `zsh/.zshrc`, `zsh/.zprofile`, `zsh/.zshrc.pre-oh-my-zsh`, `zsh/fzf.zsh`, `zsh/codex-prune.zsh` | `~/.zshenv`, `~/.zshrc`, `~/.zprofile`, … (`fzf.zsh` and `codex-prune.zsh` are sourced directly from the repo) |
 | Git | `git/.gitconfig`, `git/ignore` | `~/.gitconfig`, `~/.config/git/ignore` (identity lives in `~/.gitconfig.local`) |
 | herdr | `herdr/config.toml` | `~/.config/herdr/config.toml` |
 | lazygit | `lazygit/config.yml` | `~/.config/lazygit/config.yml` |
 | yazi | `yazi/yazi.toml`, `yazi/theme.toml`, `yazi/flavors/` | `~/.config/yazi/yazi.toml`, `~/.config/yazi/theme.toml`, `~/.config/yazi/flavors` |
 | micro | `micro/settings.json`, `micro/colorschemes/`, `micro/syntax/` | `~/.config/micro/settings.json`, `~/.config/micro/colorschemes`, `~/.config/micro/syntax` |
-| Codex | `home/AGENTS.md` | `~/.codex/AGENTS.md` |
+| Codex | `home/AGENTS.md`, `codex/rules/secrets.rules` | `~/.codex/AGENTS.md`, `~/.codex/rules/secrets.rules` |
 | SSH | `ssh/config.example` | seeded to `~/.ssh/config` if absent (not symlinked) |
 | CLI tools | `linux/tools.sh` | fzf, eza, fd, bat, delta, lazygit, yazi, micro, jq, gh in `~/.local/bin` |
 | Oh My Zsh | `linux/tools.sh` | `~/.oh-my-zsh` + zsh-autosuggestions, zsh-syntax-highlighting |
@@ -62,7 +62,8 @@ UPDATE_TOOLS=1 ./install.sh  # reinstall tools at the pinned versions
 - SSH keys and the real `~/.ssh/config`. Prefer `ForwardAgent` from the Mac over
   copying keys to the host.
 - Git identity: `~/.gitconfig.local`, filled from an existing `~/.gitconfig` on
-  first install.
+  first install. `git/.gitconfig` sets `user.useConfigOnly`, so commits fail
+  until an identity resolves.
 
 ## Updating configs
 

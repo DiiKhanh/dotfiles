@@ -82,10 +82,12 @@ if [[ "$SKIP_TOOLS" != "1" ]]; then
 fi
 
 echo "Zsh:"
+link "zsh/.zshenv"                "$HOME/.zshenv"
 link "zsh/.zshrc"                 "$HOME/.zshrc"
 link "zsh/.zprofile"              "$HOME/.zprofile"
 link "zsh/.zshrc.pre-oh-my-zsh"   "$HOME/.zshrc.pre-oh-my-zsh"
-# Note: fzf.zsh is sourced directly from this repo by .zshrc, so it needs no link.
+# Note: fzf.zsh and codex-prune.zsh are sourced directly from this repo by .zshrc,
+# so they need no link.
 
 echo "Git:"
 keep_git_identity
@@ -113,6 +115,8 @@ link "micro/syntax"               "$HOME/.config/micro/syntax"
 
 echo "Codex:"
 link "home/AGENTS.md"             "$HOME/.codex/AGENTS.md"
+# Link the file, not the dir: Codex writes persisted approvals to rules/default.rules.
+link "codex/rules/secrets.rules"  "$HOME/.codex/rules/secrets.rules"
 
 echo "SSH (template - seeded, not symlinked, to keep real values private):"
 run "mkdir -p \"$HOME/.ssh\""

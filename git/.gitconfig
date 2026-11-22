@@ -1,7 +1,3 @@
-# Machine-specific identity (user.name/email). install.sh moves an existing
-# ~/.gitconfig identity here before linking this file.
-[include]
-	path = ~/.gitconfig.local
 [init]
 	defaultBranch = main
 
@@ -43,3 +39,11 @@
 [credential "https://gist.github.com"]
 	helper = 
 	helper = !gh auth git-credential
+[user]
+	# Refuse to commit with a hostname-guessed email.
+	useConfigOnly = true
+# Machine-specific identity (user.name/email). install.sh moves an existing
+# ~/.gitconfig identity here before linking this file. Keep this include last
+# so it can override the above.
+[include]
+	path = ~/.gitconfig.local
