@@ -16,7 +16,6 @@ script, and get the familiar setup back.
 | micro | `micro/settings.json`, `micro/colorschemes/`, `micro/syntax/` | `~/.config/micro/settings.json`, `~/.config/micro/colorschemes`, `~/.config/micro/syntax` |
 | Claude Code | `claude/settings.json`, `claude/rules/`, `home/AGENTS.md` | `~/.claude/settings.json`, `~/.claude/rules`, `~/.claude/CLAUDE.md` |
 | Codex | `home/AGENTS.md`, `codex/rules/secrets.rules` | `~/.codex/AGENTS.md`, `~/.codex/rules/secrets.rules` |
-| OMP | `home/AGENTS.md` | `~/.omp/agent/AGENTS.md` |
 | opencode | `home/AGENTS.md` | `~/.config/opencode/AGENTS.md` |
 | SSH | `ssh/config.example` | seeded to `~/.ssh/config` if absent (not symlinked) |
 | Homebrew | `Brewfile` | installed via `brew bundle` |
