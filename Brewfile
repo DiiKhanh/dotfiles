@@ -31,6 +31,8 @@ brew "lazygit"
 brew "micro"
 # Deep clean and optimize your Mac
 brew "mole"
+# Remote terminal application
+brew "mosh"
 # PDF rendering library (based on the xpdf-3.0 code base)
 brew "poppler"
 # Login and retrieve AWS temporary credentials using a SAML IDP
