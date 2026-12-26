@@ -48,7 +48,7 @@ tab_bar_right = [
 tab_bar_right_separator = "  "
 
 [ui.sidebar.spaces]
-row_gap = 1
+row_gap = 0
 rows = [
   ["state_icon", { token = "workspace", bold = true }],
   [{ token = "branch", fg = "#c099ff" }, "git_status"],
