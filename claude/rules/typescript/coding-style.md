@@ -29,15 +29,14 @@ function updateUser(user, name) {
 
 ## Error Handling
 
-Use async/await with try-catch:
+Use async/await. Catch only where the error can be handled; otherwise let it
+propagate. When adding context, keep the original error as `cause`:
 
 ```typescript
 try {
-  const result = await riskyOperation()
-  return result
+  return await loadConfig(path)
 } catch (error) {
-  console.error('Operation failed:', error)
-  throw new Error('Detailed user-friendly message')
+  throw new Error(`Failed to load config: ${path}`, { cause: error })
 }
 ```
 
