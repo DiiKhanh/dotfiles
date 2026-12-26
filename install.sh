@@ -98,6 +98,11 @@ link "codex/rules/secrets.rules"  "$HOME/.codex/rules/secrets.rules"
 echo "opencode:"
 link "home/AGENTS.md"             "$HOME/.config/opencode/AGENTS.md"
 
+echo "Agent skills:"
+# Link each skill, not the dir: ~/.agents/skills also holds skills installed by other tools.
+link "agents/skills/ship-mr"      "$HOME/.agents/skills/ship-mr"
+link "agents/skills/ship-mr"      "$HOME/.claude/skills/ship-mr"
+
 echo "SSH (template - seeded, not symlinked, to keep real values private):"
 run "mkdir -p \"$HOME/.ssh\""
 run "chmod 700 \"$HOME/.ssh\" 2>/dev/null || true"

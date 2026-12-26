@@ -17,6 +17,7 @@ script, and get the familiar setup back.
 | Claude Code | `claude/settings.json`, `claude/rules/`, `home/AGENTS.md` | `~/.claude/settings.json`, `~/.claude/rules`, `~/.claude/CLAUDE.md` |
 | Codex | `home/AGENTS.md`, `codex/rules/secrets.rules` | `~/.codex/AGENTS.md`, `~/.codex/rules/secrets.rules` |
 | opencode | `home/AGENTS.md` | `~/.config/opencode/AGENTS.md` |
+| Agent skills | `agents/skills/ship-mr/` | `~/.agents/skills/ship-mr` (Codex, opencode), `~/.claude/skills/ship-mr` |
 | SSH | `ssh/config.example` | seeded to `~/.ssh/config` if absent (not symlinked) |
 | Homebrew | `Brewfile` | installed via `brew bundle` |
 
