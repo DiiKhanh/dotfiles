@@ -12,5 +12,6 @@ claude/projects/
 
 # macOS / editor cruft
 .DS_Store
+*.bak
 *.bak.*
 *.swp
