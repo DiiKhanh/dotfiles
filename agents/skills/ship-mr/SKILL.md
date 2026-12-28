@@ -40,10 +40,13 @@ context.
 
 ## 2. Branch
 
-Cut every work branch, fixes included, from the remote default branch:
+Use the assigned branch and target when specified. Otherwise use the remote
+default branch as the base. For new branches, use the project prefix and a
+short kebab-case slug naming the affected behavior, e.g. `feature/auth-redirect`.
+Avoid queue labels such as `polish-next`. Keep existing published names.
 
 ```sh
-git switch -c <type>/<slug> --no-track origin/main
+git switch -c <prefix><slug> --no-track origin/<base>
 ```
 
 Never cut from `stage` or `develop`: they carry work that must not reach `main`.
@@ -53,33 +56,52 @@ If local changes block the switch, use a separate worktree. Do not stash them.
 
 - Stage by path. Leave out unrelated edits, backups, and secrets, and list what
   was left out.
-- One logical change per commit, in the repo's commit style, in English.
-- Subject line only, unless the reason cannot be seen from the diff.
+- One logical change per commit. Use an English Conventional Commit subject
+  `type(scope): outcome` with an optional scope. Include a short body when
+  the motivation, compatibility impact or trade-off is unclear from the diff.
 - Run only the checks for the touched packages, not the full suite.
 - If a hook fails, fix the cause. Never use `--no-verify`.
 
 ## 4. Open or update the MR/PR
 
-Write the title and description in English and cover the full branch diff
-(`git diff origin/main...HEAD`), with a test plan. Use the repo's MR template or
-`pr` skill when it has one. Put the description in a file, because inline
-multi-line text gets mangled.
+Review `git diff origin/<target>...HEAD` and all outgoing commits. Write an
+English Conventional Commit title covering the full change, e.g.
+`fix(auth): redirect signed-in visitors to their destination`. Include an
+actual ticket reference when the project expects it. Keep checklist numbers
+distinct from forge issue IDs. Never invent a ticket or a closing keyword.
+
+Use the repository template when available. Otherwise write Markdown in a
+file with the relevant sections below. Combine short sections and omit empty
+ones. Preserve unrelated reviewer or author edits on updates.
+
+- **Context** and **Related tickets** explain the problem and link real sources.
+- **Changes** and **Before and after** describe observable behavior per fix.
+- **Technical decisions** and **Backward compatibility** explain important
+  choices, existing data, migrations and rollout impact.
+- **Test plan** describes how to verify the change. **Validation results**
+  lists checks actually run and their outcomes. **Limitations** identifies
+  skipped coverage, environment differences and remaining risks.
+
+Use the actual target in the commands below. Before publishing, check the
+branch, target, commit subjects, title and body together against the task.
 
 ```sh
 git push -u origin HEAD
 
 # GitLab
 glab mr list --source-branch <branch>          # already open? update it instead
-glab mr create --source-branch <branch> --target-branch main \
+glab mr create --source-branch <branch> --target-branch <target> \
   --title "<title>" --description-file <file> --yes
 glab mr update <iid> --title "<title>" --description-file <file>
 
 # GitHub
 gh-axi pr list --head <branch>
-gh-axi pr create --base main --head <branch> --title "<title>" --body-file <file>
+gh-axi pr create --base <target> --head <branch> --title "<title>" --body-file <file>
 gh-axi pr edit <number> --title "<title>" --body-file <file>
 ```
 
+Read back the published title, description, source, target and head SHA.
+Confirm they match the intended edits and report the URL and any discrepancy.
 Opening an MR can start a pipeline. Report its state once. Do not start, cancel,
 or wait for it unless asked.
 
