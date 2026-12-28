@@ -51,6 +51,7 @@
 ## Browser
 - Default to `chrome-devtools-axi` (isolated browser) for dev, testing, debugging, perf.
 - Use Claude in Chrome only when the task needs my logged-in sessions or my open tabs, or when I name it.
+- When the task is done, close the browser tabs you opened. Leave tabs that were already open, and any page I still need to review or act on.
 
 ## Communication
 - Report outcomes faithfully. If something failed, say so plainly with the evidence.
