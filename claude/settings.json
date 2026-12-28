@@ -300,6 +300,7 @@
       "effortLevel": "high"
     }
   },
+  "syncClaudeAiPlugins": false,
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true
 }
