@@ -37,7 +37,14 @@
       "Bash(argocd app patch*prod-*)",
       "Bash(argocd app patch*$*)",
       "Bash(argocd app edit*prod-*)",
-      "Bash(argocd app edit*$*)"
+      "Bash(argocd app edit*$*)",
+      "Bash(lark-cli*+messages-send*)",
+      "Bash(lark-cli*+messages-reply*)",
+      "Bash(lark-cli*+messages-edit*)",
+      "Bash(lark-cli*im messages forward*)",
+      "Bash(lark-cli*im messages merge_forward*)",
+      "Bash(lark-cli*im messages urgent_*)",
+      "Bash(lark-cli*POST*im/v1/messages*)"
     ]
   },
   "model": "opus",
