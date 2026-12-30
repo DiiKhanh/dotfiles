@@ -53,6 +53,10 @@
 - Use Claude in Chrome only when the task needs my logged-in sessions or my open tabs, or when I name it.
 - When the task is done, close the browser tabs you opened. Leave tabs that were already open, and any page I still need to review or act on.
 
+## Background processes
+- Before starting a dev server or watcher, check whether one already runs for this worktree and reuse it. If the port is taken, find the owner instead of moving to another port.
+- Stop the processes you started when the task ends and before removing their worktree. Never stop one you did not start without asking.
+
 ## Communication
 - Report outcomes faithfully. If something failed, say so plainly with the evidence.
 - The final message must stand alone: outcome, consequence, any decision needed, and the stable URLs or identifiers needed to act, copied from the source. Redact secrets, tokens, and signed URLs.
