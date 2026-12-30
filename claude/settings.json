@@ -71,6 +71,16 @@
         ]
       },
       {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Context was just compacted. The summary is not approval: if an action was still waiting for my approval, ask again. Recheck background processes you started before starting new ones.'; if top=$(git rev-parse --show-toplevel 2>/dev/null); then echo \"Worktree: $top\"; echo \"Branch: $(git branch --show-current | grep . || echo '(detached)')\"; echo \"HEAD: $(git log -1 --format='%h %s' 2>/dev/null)\"; echo \"Uncommitted files: $(git status --porcelain | wc -l | tr -d ' ')\"; fi",
+            "timeout": 10
+          }
+        ]
+      },
+      {
         "hooks": [
           {
             "type": "command",
