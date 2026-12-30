@@ -1,4 +1,5 @@
 {
+  "syncClaudeAiPlugins": false,
   "attribution": {
     "commit": "",
     "pr": ""
@@ -267,13 +268,6 @@
     "command": "'/Users/duykhanh/.nvm/versions/node/v25.2.1/lib/node_modules/bun/bin/bun.exe' --env-file /dev/null '/Users/duykhanh/.claude/plugins/claude-hud/statusline.mjs'",
     "refreshInterval": 60
   },
-  "pluginConfigs": {
-    "cc-plugin-agents-md@builtin": {
-      "options": {
-        "instructionFiles": "claude-md-and-agents-md"
-      }
-    }
-  },
   "enabledPlugins": {
     "claude-hud@claude-hud": true,
     "gopls-lsp@claude-plugins-official": false
@@ -313,10 +307,16 @@
       "effortLevel": "medium"
     },
     "claude-opus-5-6": {
-      "effortLevel": "high"
+      "effortLevel": "medium"
     }
   },
-  "syncClaudeAiPlugins": false,
+  "pluginConfigs": {
+    "cc-plugin-agents-md@builtin": {
+      "options": {
+        "instructionFiles": "claude-md-and-agents-md"
+      }
+    }
+  },
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true
 }
